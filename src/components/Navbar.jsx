@@ -29,7 +29,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#E2E5DF]/60 bg-[#F8F7F2]/95 backdrop-blur-md transition-colors">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8 lg:py-4">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-4 sm:px-6 md:py-3.5 lg:px-8 lg:py-4">
         {/* Left: Brand Logo & Wordmark */}
         <Link
           to="/"

@@ -29,6 +29,7 @@ function RegistrationIcon({ className = 'h-6 w-6' }) {
 
 export default function Hero() {
   const { hero, booking } = clinicConfig;
+  const doctorPortrait = clinicConfig.homePage.doctorBand;
 
   const credentials = [
     {
@@ -63,9 +64,9 @@ export default function Hero() {
 
       <div className="relative z-10 order-1 mx-auto grid max-w-[1440px] grid-cols-1 px-5 sm:px-6 lg:min-h-[526px] lg:grid-cols-2 lg:items-center lg:px-8">
         <div className="max-w-[690px] lg:py-12 lg:pr-5">
-          <div className="grid grid-cols-[1.15fr_0.85fr] items-start gap-3 md:block">
+          <div className="grid grid-cols-[1.05fr_0.95fr] items-end gap-3 md:block">
             <div>
-              <div className="mb-5 flex items-center gap-4">
+              <div className="mb-5 flex items-center gap-2 md:gap-4">
                 <span className="text-[12px] font-bold tracking-[0.22em] text-[#194426] uppercase sm:text-[13px]">
                   {hero.eyebrow}
                 </span>
@@ -82,19 +83,19 @@ export default function Hero() {
               </p>
             </div>
 
-            <div className="relative h-[240px] overflow-hidden bg-[#F8F7F2] sm:h-[280px] md:hidden">
+            <div className="relative mt-5 h-[200px] w-full -mr-4 overflow-hidden rounded-tl-[88px] rounded-bl-2xl bg-[#E4EBD9] sm:-mr-6 sm:h-[225px] md:mr-0 md:mt-0 md:h-auto md:hidden">
               <img
-                src={hero.panelSrc}
-                alt={hero.panelAlt}
+                src={doctorPortrait.portraitSrc}
+                alt={doctorPortrait.portraitAlt}
                 className="h-full w-full object-cover object-top"
               />
             </div>
           </div>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-7 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
             <Link
               to={booking.to}
-              className="group inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full bg-[#0C3B1A] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#194426] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#194426] sm:w-auto sm:text-[15px]"
+              className="group inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full bg-[#0C3B1A] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#194426] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#194426] md:w-auto sm:text-[15px]"
             >
               <CalendarIcon className="h-5 w-5 shrink-0" />
               <span>{hero.primaryCta}</span>
@@ -102,24 +103,26 @@ export default function Hero() {
             </Link>
             <Link
               to="/services"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#194426] bg-[#F8F7F2]/80 px-6 py-3 text-[14px] font-semibold text-[#194426] transition-colors hover:bg-[#E4EBD9] sm:text-[15px]"
+              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-[#194426] bg-[#F8F7F2]/80 px-6 py-3 text-[14px] font-semibold text-[#194426] transition-colors hover:bg-[#E4EBD9] md:w-auto sm:text-[15px]"
             >
               {hero.secondaryCta}
             </Link>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-y-4 text-[#194426]">
+          <div className="mt-6 grid grid-cols-2 gap-3 text-[#194426] md:mt-7 md:flex md:flex-wrap md:items-center md:gap-x-0 md:gap-y-4">
             {credentials.map(({ id, label, Icon }, index) => (
               <div
                 key={id}
-                className={`flex min-h-8 items-center gap-2.5 ${
+                className={`flex min-h-10 items-center gap-2 rounded-xl border border-[#194426]/15 bg-white/65 p-3 md:min-h-8 md:rounded-none md:border-0 md:bg-transparent md:p-0 ${
+                  index === 2 ? 'col-span-2 md:col-span-1' : ''
+                } ${
                   index === 0
-                    ? 'pr-4'
-                    : 'border-l border-[#194426]/25 px-4'
+                    ? 'md:pr-4'
+                    : 'md:border-l md:border-[#194426]/25 md:px-4'
                 }`}
               >
-                <Icon className="h-6 w-6 shrink-0" />
-                <span className="max-w-[220px] text-[12px] font-medium leading-snug text-[#26362D] sm:text-[13px]">
+                <Icon className="h-5 w-5 shrink-0 md:h-6 md:w-6" />
+                <span className="max-w-[220px] text-[12px] font-medium leading-snug text-[#26362D] md:text-[13px]">
                   {label}
                 </span>
               </div>
