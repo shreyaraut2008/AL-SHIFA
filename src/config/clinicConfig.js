@@ -49,16 +49,16 @@ export const clinicConfig = {
 
   hero: {
     eyebrow: 'CLASSICAL HOMEOPATHY',
-    headlineLine1: 'Gentle, Natural &',
-    headlineLine2Prefix: 'Personalised ',
-    headlineLine2Accent: 'Healing',
-    description:
-      'Family homeopathic care for acute and chronic conditions, with a focus on long-term well-being.',
+    headlineLine1: 'Consult with',
+    doctorName: 'Dr. Azhar Asif R. Ansari',
+    qualification: 'D.H.M.S. (Bom)',
+    registrationNo: '22154',
+    practiceTitle: 'Family Physician & Consulting Homeopath',
+    description: 'Gentle, natural and personalised homeopathic care for you and your family.',
     primaryCta: 'Book an Appointment',
     secondaryCta: 'View Our Services',
-    imageSrc: '/images/about-hero.jpg',
-    imageAlt:
-      'Amber homeopathic bottles, white globules, and mortar and pestle beside fresh green leaves',
+    panelSrc: '/images/hero-doctor-panel.png',
+    panelAlt: 'Dr. Azhar Asif R. Ansari with a homeopathy backdrop of green foliage, remedies, mortar and pestle, and flowers',
   },
 
   trustBar: [

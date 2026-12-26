@@ -1,72 +1,119 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { clinicConfig } from '../config/clinicConfig';
-import { ArrowRightIcon } from './Icons';
+import {
+  ArrowRightIcon,
+  CalendarIcon,
+  FamilyIcon,
+  MortarPestleIcon,
+} from './Icons';
+
+function RegistrationIcon({ className = 'h-6 w-6' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <circle cx="8" cy="10" r="2" />
+      <path d="M5.5 16c.5-1.7 1.3-2.5 2.5-2.5s2 .8 2.5 2.5M14 9h4M14 13h4M14 17h2" />
+    </svg>
+  );
+}
 
 export default function Hero() {
   const { hero, booking } = clinicConfig;
 
+  const credentials = [
+    {
+      id: 'qualification',
+      label: hero.qualification,
+      Icon: MortarPestleIcon,
+    },
+    {
+      id: 'registration',
+      label: `Registration No. ${hero.registrationNo}`,
+      Icon: RegistrationIcon,
+    },
+    {
+      id: 'practice',
+      label: hero.practiceTitle,
+      Icon: FamilyIcon,
+    },
+  ];
+
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#F7F6F1] pt-6 pb-20 sm:pt-10 sm:pb-24 lg:pt-12 lg:pb-28"
+      className="relative isolate flex flex-col overflow-hidden bg-[#F8F7F2] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:min-h-[526px] lg:pt-0 lg:pb-0"
     >
-      {/* Right-column Hero Image Layer (Desktop: occupies right ~54% and fades seamlessly left) */}
-      <div className="pointer-events-none relative mx-auto mb-8 h-64 w-full sm:h-80 lg:pointer-events-auto lg:absolute lg:inset-y-0 lg:right-0 lg:mb-0 lg:h-full lg:w-[56%]">
+      <div className="relative order-2 mx-auto mt-8 aspect-[849/576] w-full overflow-hidden bg-[#F8F7F2] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:h-full lg:w-[53%]">
         <img
-          src={hero.imageSrc}
-          alt={hero.imageAlt}
-          className="hero-image-blend h-full w-full object-cover object-center lg:object-right"
-        />
-        {/* Subtle bottom cream fade so the floating trust bar sits cleanly over the transition */}
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F7F6F1] via-[#F7F6F1]/50 to-transparent lg:h-24"
-          aria-hidden="true"
-        />
-        {/* Subtle top cream fade on desktop to integrate with navbar */}
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 hidden h-16 bg-gradient-to-b from-[#F7F6F1]/80 to-transparent lg:block"
-          aria-hidden="true"
+          src={hero.panelSrc}
+          alt={hero.panelAlt}
+          className="absolute inset-0 h-full w-full object-cover object-top"
         />
       </div>
 
-      {/* Main Content Container */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-8">
-        <div className="max-w-xl lg:py-10">
-          {/* Soft Sage Pill Badge + Subtle Hairline */}
-          <div className="mb-6 flex items-center gap-4">
-            <span className="inline-flex items-center rounded-full bg-[#E4EBD9] px-4 py-1.5 text-[13px] font-medium text-[#264D2F]">
-              {hero.badge}
+      <div className="relative z-10 order-1 mx-auto grid max-w-[1440px] grid-cols-1 px-5 sm:px-6 lg:min-h-[526px] lg:grid-cols-2 lg:items-center lg:px-8">
+        <div className="max-w-[690px] lg:py-12 lg:pr-5">
+          <div className="mb-5 flex items-center gap-4">
+            <span className="text-[12px] font-bold tracking-[0.22em] text-[#194426] uppercase sm:text-[13px]">
+              {hero.eyebrow}
             </span>
-            <span className="hidden h-px flex-1 max-w-[140px] bg-[#E2E5DF] sm:block" />
+            <span className="h-[2px] w-12 bg-[#C89A2B]" aria-hidden="true" />
           </div>
 
-          {/* Main H1 Headline */}
-          <h1 className="text-[40px] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#194426] sm:text-[52px] lg:text-[58px]">
+          <h1 className="font-serif-display text-[40px] font-bold leading-[1.05] tracking-[-0.035em] text-[#17271E] sm:text-[54px] lg:text-[clamp(48px,4vw,64px)]">
             <span className="block">{hero.headlineLine1}</span>
-            <span className="block">
-              {hero.headlineLine2Prefix}
-              <span className="text-[#4D8B31]">{hero.headlineLine2Accent}</span>
+            <span className="block text-[#1F6E1E]">
+              {hero.doctorName}
             </span>
           </h1>
 
-          {/* Subheading & Supporting Copy */}
-          <p className="mt-6 text-[18px] font-semibold text-[#2F3A32] sm:text-[20px]">
-            {hero.subheading}
-          </p>
-          <p className="mt-2 max-w-md text-[15px] leading-relaxed text-[#4A564D] sm:text-[16px]">
+          <p className="mt-5 max-w-[560px] text-[16px] leading-relaxed text-[#26362D] sm:text-[18px]">
             {hero.description}
           </p>
 
-          {/* Primary CTA */}
-          <div className="mt-8">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               to={booking.to}
-              className="group inline-flex items-center gap-3 rounded-full bg-[#194426] px-7 py-3.5 text-[15px] font-medium text-white shadow-sm transition-all duration-200 hover:bg-[#12331C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#194426]"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full bg-[#0C3B1A] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#194426] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#194426] sm:text-[15px]"
             >
-              <span>{booking.heroLabel}</span>
-              <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              <CalendarIcon className="h-5 w-5 shrink-0" />
+              <span>{hero.primaryCta}</span>
+              <ArrowRightIcon className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
+            <Link
+              to="/services"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#194426] bg-[#F8F7F2]/80 px-6 py-3 text-[14px] font-semibold text-[#194426] transition-colors hover:bg-[#E4EBD9] sm:text-[15px]"
+            >
+              {hero.secondaryCta}
+            </Link>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-y-4 text-[#194426]">
+            {credentials.map(({ id, label, Icon }, index) => (
+              <div
+                key={id}
+                className={`flex min-h-8 items-center gap-2.5 ${
+                  index === 0
+                    ? 'pr-4'
+                    : 'border-l border-[#194426]/25 px-4'
+                }`}
+              >
+                <Icon className="h-6 w-6 shrink-0" />
+                <span className="max-w-[220px] text-[12px] font-medium leading-snug text-[#26362D] sm:text-[13px]">
+                  {label}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

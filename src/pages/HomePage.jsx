@@ -17,13 +17,8 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from '../components/Icons';
-
-const TRUST_ICONS = {
-  leaf: LeafIcon,
-  family: FamilyIcon,
-  shield: ShieldPlusIcon,
-  heart: HeartIcon,
-};
+import Hero from '../components/Hero';
+import TrustBar from '../components/TrustBar';
 
 const BADGE_ICONS = {
   calendar: CalendarIcon,
@@ -51,7 +46,7 @@ const SERVICE_ICONS = {
 };
 
 export default function HomePage() {
-  const { hero, trustBar, homePage, booking } = clinicConfig;
+  const { homePage, booking } = clinicConfig;
   const { aboutPreview, approachStrip, doctorBand, servicesPreview, testimonialsBand, bottomCta } =
     homePage;
 
@@ -73,92 +68,8 @@ export default function HomePage() {
 
   return (
     <div className="overflow-x-clip bg-[#F7F6F1]">
-      {/* 1. Hero Section (2-Column Split + Bottom Overlap Trust Bar) */}
-      <section className="relative overflow-hidden bg-[#F7F6F1] pt-6 pb-20 sm:pt-10 sm:pb-24 lg:pt-14 lg:pb-28">
-        {/* Right-side hero photo blended softly into cream ground */}
-        <div className="pointer-events-none relative mx-auto mb-8 h-60 w-full sm:h-80 lg:pointer-events-auto lg:absolute lg:inset-y-0 lg:right-0 lg:mb-0 lg:h-full lg:w-[56%]">
-          <img
-            src={hero.imageSrc}
-            alt={hero.imageAlt}
-            className="hero-image-blend h-full w-full object-cover object-right"
-          />
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F7F6F1] via-[#F7F6F1]/55 to-transparent lg:h-24"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 hidden h-16 bg-gradient-to-b from-[#F7F6F1]/80 to-transparent lg:block"
-            aria-hidden="true"
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-8">
-          <div className="max-w-xl lg:py-8">
-            <div className="mb-5 flex items-center gap-3.5">
-              <span className="text-[12px] font-bold tracking-[0.2em] text-[#264D2F] uppercase">
-                {hero.eyebrow}
-              </span>
-              <span className="h-[1.5px] w-12 rounded-full bg-[#C89A2B]" aria-hidden="true" />
-            </div>
-
-            <h1 className="font-serif-display text-[38px] font-bold leading-[1.08] tracking-[-0.02em] text-[#1D2B22] sm:text-[50px] lg:text-[56px]">
-              <span className="block">{hero.headlineLine1}</span>
-              <span className="block">
-                {hero.headlineLine2Prefix}
-                <em className="italic text-[#194426]">{hero.headlineLine2Accent}</em>
-              </span>
-            </h1>
-
-            <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-[#4A564D] sm:text-[16.5px]">
-              {hero.description}
-            </p>
-
-            {/* Dual CTA Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link
-                to={booking.to}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#194426] px-6 py-3.5 text-[14.5px] font-medium text-white shadow-sm transition-colors hover:bg-[#12331C]"
-              >
-                <CalendarIcon className="h-4 w-4 text-white/90" />
-                <span>{hero.primaryCta}</span>
-                <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-
-              <Link
-                to="/services"
-                className="inline-flex items-center rounded-full border border-[#194426]/35 bg-white/70 px-6 py-3.5 text-[14.5px] font-semibold text-[#194426] transition-colors hover:border-[#194426] hover:bg-[#E4EBD9]/60"
-              >
-                {hero.secondaryCta}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Overlapping Trust Bar */}
-      <div className="relative z-20 mx-auto -mt-12 max-w-6xl px-5 sm:-mt-14 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#E2E5DF] bg-white px-4 py-5 shadow-[0_12px_32px_rgba(25,68,38,0.07)] sm:px-8 sm:py-6">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#E2E5DF]">
-            {trustBar.map((item) => {
-              const Icon = TRUST_ICONS[item.icon] || LeafIcon;
-              return (
-                <div
-                  key={item.id}
-                  className="flex items-center justify-start gap-3 px-2 sm:justify-center lg:px-6"
-                >
-                  <div className="shrink-0 text-[#194426]">
-                    <Icon className="h-7 w-7 sm:h-8 sm:w-8" />
-                  </div>
-                  <div className="flex flex-col text-[13.5px] font-medium leading-snug text-[#2F3A32] sm:text-[14.5px]">
-                    <span>{item.line1}</span>
-                    <span>{item.line2}</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+      <Hero />
+      <TrustBar />
 
       {/* 2. About Preview (2-Column) */}
       <section className="py-14 sm:py-20">
