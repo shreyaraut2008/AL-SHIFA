@@ -13,7 +13,7 @@ export default function TrustBar() {
   const { trustBar } = clinicConfig;
 
   return (
-    <div className="relative z-20 mx-auto -mt-10 max-w-[1400px] px-5 sm:-mt-12 sm:px-6 lg:-mt-14 lg:px-8">
+    <div className="relative z-20 mx-auto -mt-4 max-w-[1400px] px-5 sm:-mt-6 sm:px-6 lg:-mt-8 lg:px-8">
       <div className="rounded-2xl bg-white px-4 py-5 shadow-[0_12px_32px_rgba(25,68,38,0.08)] ring-1 ring-[#E2E5DF]/60 sm:px-8 sm:py-6">
         <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-0 md:divide-x md:divide-[#E2E5DF]">
           {trustBar.map((item) => {
