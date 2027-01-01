@@ -33,7 +33,7 @@ const PRINCIPLE_ICONS = {
 };
 
 export default function AboutPage() {
-  const { aboutPage, booking } = clinicConfig;
+  const { aboutPage, booking, hero } = clinicConfig;
   const { doctor } = aboutPage;
 
   return (
@@ -210,11 +210,11 @@ export default function AboutPage() {
             <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
               {/* Left: Rounded Portrait (object-top so face is never cropped) */}
               <div className="mx-auto w-full max-w-[290px] lg:col-span-4 lg:max-w-none">
-                <div className="overflow-hidden rounded-2xl bg-white p-2 shadow-sm ring-1 ring-white/20">
+                <div className="overflow-hidden rounded-2xl border border-[#E4E2DB] bg-[#F8F7F2] p-2">
                   <img
-                    src={doctor.portraitSrc}
-                    alt={doctor.portraitAlt}
-                    className="aspect-[4/4.5] w-full rounded-xl bg-white object-cover object-top"
+                    src={hero.panelSrc}
+                    alt={hero.panelAlt}
+                    className="aspect-[4/4.5] w-full rounded-xl bg-[#FCFBF8] object-cover object-[35%_top]"
                   />
                 </div>
               </div>
@@ -340,10 +340,11 @@ export default function AboutPage() {
 
               <Link
                 to={booking.to}
+                data-magnetic
                 className="group inline-flex shrink-0 items-center gap-2.5 rounded-xl bg-[#E9D7B1] px-6 py-3.5 text-[15px] font-bold text-[#194426] shadow-xs transition-colors hover:bg-[#DFCA9A]"
               >
                 <CalendarIcon className="h-4 w-4 text-[#194426]" />
-                <span>{aboutPage.cta.buttonLabel}</span>
+                <span data-magnetic-label>{aboutPage.cta.buttonLabel}</span>
                 <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>

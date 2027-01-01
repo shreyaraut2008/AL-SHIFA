@@ -19,6 +19,7 @@ import {
 } from '../components/Icons';
 import Hero from '../components/Hero';
 import TrustBar from '../components/TrustBar';
+import useVelocityTilt from '../hooks/useVelocityTilt';
 
 const BADGE_ICONS = {
   calendar: CalendarIcon,
@@ -46,7 +47,7 @@ const SERVICE_ICONS = {
 };
 
 export default function HomePage() {
-  const { homePage, booking } = clinicConfig;
+  const { homePage, booking, hero } = clinicConfig;
   const { aboutPreview, approachStrip, doctorBand, servicesPreview, testimonialsBand, bottomCta } =
     homePage;
 
@@ -63,6 +64,10 @@ export default function HomePage() {
     if (!totalTestimonials) return;
     setActiveTestimonial((prev) => (prev + 1) % totalTestimonials);
   };
+  const velocityTiltProps = useVelocityTilt((direction) => {
+    if (direction < 0) handlePrev();
+    else handleNext();
+  });
 
   const currentQuote = totalTestimonials > 0 ? reviewItems[activeTestimonial % totalTestimonials] : null;
 
@@ -181,11 +186,11 @@ export default function HomePage() {
           <div className="grid grid-cols-1 items-center gap-8 rounded-2xl border border-[#E2E5DF] bg-white p-6 shadow-[0_12px_32px_rgba(25,68,38,0.06)] sm:p-8 lg:grid-cols-12 lg:gap-10">
             {/* Left: Compact Well-Proportioned Doctor Portrait */}
             <div className="mx-auto w-full max-w-[260px] lg:col-span-3 lg:max-w-none">
-              <div className="overflow-hidden rounded-2xl border border-[#C89A2B]/35 bg-[#F7F6F1] p-2 shadow-xs">
+              <div className="overflow-hidden rounded-2xl border border-[#E4E2DB] bg-[#F8F7F2] p-2">
                 <img
-                  src={doctorBand.portraitSrc}
-                  alt={doctorBand.portraitAlt}
-                  className="aspect-[4/4.4] w-full rounded-xl bg-white object-cover object-top"
+                  src={hero.panelSrc}
+                  alt={hero.panelAlt}
+                  className="aspect-[4/4.4] w-full rounded-xl bg-[#FCFBF8] object-cover object-[35%_top]"
                 />
               </div>
             </div>
@@ -207,7 +212,7 @@ export default function HomePage() {
                 <span className="text-[14.5px] font-semibold text-[#2F3A32]">
                   {doctorBand.credentials}
                 </span>
-                <span className="rounded-full bg-[#E9D7B1]/80 px-3.5 py-1 text-[12.5px] font-bold text-[#194426]">
+                <span className="rounded-full border border-[#8A4142]/30 bg-[#FCFBF8] px-3.5 py-1 text-[12.5px] font-bold text-[#703839] tabular-nums">
                   {doctorBand.regBadge}
                 </span>
                 <span className="rounded-full bg-[#E4EBD9] px-3.5 py-1 text-[12.5px] font-semibold text-[#264D2F]">
@@ -307,7 +312,7 @@ export default function HomePage() {
                       <h3 className="text-[15px] font-bold text-[#194426]">{item.title}</h3>
                       <p className="mt-0.5 text-[12.5px] text-[#4A564D]">{item.subtitle}</p>
                     </div>
-                    <span className="inline-flex w-full items-center justify-center rounded-full bg-[#E9D7B1] px-3 py-1.5 text-[13.5px] font-bold text-[#194426]">
+                    <span className="inline-flex w-full items-center justify-center rounded-full border border-[#E4E2DB] bg-[#FCFBF8] px-3 py-1.5 text-[13.5px] font-bold text-[#202923] tabular-nums">
                       {item.price}
                     </span>
                   </div>
@@ -346,7 +351,10 @@ export default function HomePage() {
               {/* Center: White Rounded Quote Card */}
               <div className="lg:col-span-7">
                 {currentQuote ? (
-                  <div className="flex items-start gap-4 rounded-2xl bg-white p-6 text-[#2F3A32] shadow-sm sm:gap-5 sm:p-7">
+                  <div
+                    {...velocityTiltProps}
+                    className="flex items-start gap-4 rounded-2xl bg-white p-6 text-[#2F3A32] shadow-sm sm:gap-5 sm:p-7"
+                  >
                     <span
                       className="font-serif-display shrink-0 text-[52px] leading-none font-bold text-[#C89A2B]"
                       aria-hidden="true"
@@ -440,10 +448,11 @@ export default function HomePage() {
 
             <Link
               to={booking.to}
+              data-magnetic
               className="group inline-flex shrink-0 items-center gap-2.5 rounded-full bg-[#194426] px-6 py-3.5 text-[14.5px] font-medium text-white transition-colors hover:bg-[#12331C]"
             >
               <CalendarIcon className="h-4 w-4 text-white/90" />
-              <span>{bottomCta.buttonLabel}</span>
+              <span data-magnetic-label>{bottomCta.buttonLabel}</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>

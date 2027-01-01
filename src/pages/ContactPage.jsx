@@ -98,10 +98,11 @@ export default function ContactPage() {
             <div className="mt-8">
               <a
                 href="#contact-booking-form"
+                data-magnetic
                 className="group inline-flex items-center gap-2.5 rounded-full bg-[#D9E4CC] px-6 py-3.5 text-[14.5px] font-bold text-[#194426] shadow-xs transition-colors hover:bg-[#c9dab7]"
               >
                 <CalendarIcon className="h-4 w-4 text-[#194426]" />
-                <span>{contactPage.ctaLabel}</span>
+                <span data-magnetic-label>{contactPage.ctaLabel}</span>
                 <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </div>
@@ -223,7 +224,7 @@ export default function ContactPage() {
                   <p className="mt-2 text-[14.5px] text-white/80">{contactPage.formSubtitle}</p>
 
                   {submitted ? (
-                    <div className="mt-10 rounded-2xl bg-white/10 p-8 text-center ring-1 ring-white/15">
+                    <div className="confirmation-reveal mt-10 rounded-2xl bg-white/10 p-8 text-center ring-1 ring-white/15">
                       <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#D9E4CC] text-[#194426]">
                         <CheckCircleIcon className="h-7 w-7" />
                       </div>
@@ -360,9 +361,10 @@ export default function ContactPage() {
                       {/* Submit Button */}
                       <button
                         type="submit"
+                        data-magnetic
                         className="group flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#D9E4CC] px-6 py-4 text-[15px] font-bold text-[#194426] shadow-xs transition-colors hover:bg-[#c9dab7]"
                       >
-                        <span>Request Appointment</span>
+                        <span data-magnetic-label>Request Appointment</span>
                         <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                       </button>
                     </form>

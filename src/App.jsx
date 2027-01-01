@@ -9,6 +9,7 @@ import ApproachPage from './pages/ApproachPage';
 import TestimonialsPage from './pages/TestimonialsPage';
 import ContactPage from './pages/ContactPage';
 import BookAppointmentPage from './pages/BookAppointmentPage';
+import useMagneticPointer from './hooks/useMagneticPointer';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -19,10 +20,15 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const magneticEvents = useMagneticPointer();
+
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="flex min-h-screen flex-col bg-[#F7F6F1] text-[#2F3A32]">
+      <div
+        {...magneticEvents}
+        className="flex min-h-screen flex-col bg-[#F7F6F1] text-[#2F3A32]"
+      >
         <Navbar />
         <main className="flex-1 overflow-x-clip">
           <Routes>

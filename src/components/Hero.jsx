@@ -29,7 +29,6 @@ function RegistrationIcon({ className = 'h-6 w-6' }) {
 
 export default function Hero() {
   const { hero, booking } = clinicConfig;
-  const doctorPortrait = clinicConfig.homePage.doctorBand;
 
   const credentials = [
     {
@@ -83,11 +82,11 @@ export default function Hero() {
               </p>
             </div>
 
-            <div className="relative mt-5 h-[200px] w-full -mr-4 overflow-hidden rounded-tl-[88px] rounded-bl-2xl bg-[#E4EBD9] sm:-mr-6 sm:h-[225px] md:mr-0 md:mt-0 md:h-auto md:hidden">
+            <div className="relative mt-5 h-[200px] w-full -mr-4 overflow-hidden rounded-tl-[88px] rounded-bl-2xl border border-[#E4E2DB] bg-[#F8F7F2] sm:-mr-6 sm:h-[225px] md:mr-0 md:mt-0 md:h-auto md:hidden">
               <img
-                src={doctorPortrait.portraitSrc}
-                alt={doctorPortrait.portraitAlt}
-                className="h-full w-full object-cover object-top"
+                src={hero.panelSrc}
+                alt={hero.panelAlt}
+                className="h-full w-full object-cover object-[35%_top]"
               />
             </div>
           </div>
@@ -95,10 +94,11 @@ export default function Hero() {
           <div className="mt-7 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
             <Link
               to={booking.to}
+              data-magnetic
               className="group inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full bg-[#0C3B1A] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#194426] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#194426] md:w-auto sm:text-[15px]"
             >
               <CalendarIcon className="h-5 w-5 shrink-0" />
-              <span>{hero.primaryCta}</span>
+              <span data-magnetic-label>{hero.primaryCta}</span>
               <ArrowRightIcon className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
             <Link
@@ -109,11 +109,11 @@ export default function Hero() {
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 text-[#194426] md:mt-7 md:flex md:flex-wrap md:items-center md:gap-x-0 md:gap-y-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 text-[#123F26] md:mt-7 md:flex md:flex-wrap md:items-center md:gap-x-0 md:gap-y-4">
             {credentials.map(({ id, label, Icon }, index) => (
               <div
                 key={id}
-                className={`flex min-h-10 items-center gap-2 rounded-xl border border-[#194426]/15 bg-white/65 p-3 md:min-h-8 md:rounded-none md:border-0 md:bg-transparent md:p-0 ${
+                className={`flex min-h-10 items-center gap-2 rounded-xl border border-[#E4E2DB] bg-[#FCFBF8] p-3 transition-colors hover:border-[#C9C6BC] md:min-h-8 md:rounded-none md:border-0 md:bg-transparent md:p-0 ${
                   index === 2 ? 'col-span-2 md:col-span-1' : ''
                 } ${
                   index === 0

@@ -12,6 +12,7 @@ import {
   VideoIcon,
   WhatsAppIcon,
 } from '../components/Icons';
+import SegmentedControl from '../components/SegmentedControl';
 
 export default function BookAppointmentPage() {
   const { bookingPage, contactInfo } = clinicConfig;
@@ -145,7 +146,7 @@ export default function BookAppointmentPage() {
             {/* Form Card */}
             <div className="rounded-3xl border border-[#E2E5DF] bg-[#FCFAF5] p-6 shadow-[0_14px_36px_rgba(25,68,38,0.07)] sm:p-7">
               {confirmed ? (
-                <div className="py-6 text-center">
+                <div className="confirmation-reveal py-6 text-center">
                   <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#E4EBD9] text-[#194426]">
                     <CheckCircleIcon className="h-7 w-7" />
                   </div>
@@ -279,38 +280,24 @@ export default function BookAppointmentPage() {
                     </div>
                   </div>
 
-                  {/* Consultation Preference Toggle */}
+                  {/* Consultation Preference */}
                   <div>
                     <span className="mb-1.5 block text-[13px] font-semibold text-[#194426]">
                       Consultation Preference *
                     </span>
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setVisitType('In-Clinic Visit')}
-                        className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 py-2.5 text-[13.5px] font-semibold transition-colors ${
-                          visitType === 'In-Clinic Visit'
-                            ? 'bg-[#194426] text-white shadow-xs'
-                            : 'border border-[#E2E5DF] bg-[#F2EFE6]/70 text-[#2F3A32] hover:bg-[#E4EBD9]/60'
-                        }`}
-                      >
-                        <CalendarIcon className="h-4 w-4 shrink-0" />
-                        <span>In-Clinic Visit</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setVisitType('Online Consultation')}
-                        className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 py-2.5 text-[13.5px] font-semibold transition-colors ${
-                          visitType === 'Online Consultation'
-                            ? 'bg-[#194426] text-white shadow-xs'
-                            : 'border border-[#E2E5DF] bg-[#F2EFE6]/70 text-[#2F3A32] hover:bg-[#E4EBD9]/60'
-                        }`}
-                      >
-                        <VideoIcon className="h-4 w-4 shrink-0" />
-                        <span>Online Consultation</span>
-                      </button>
-                    </div>
+                    <SegmentedControl
+                      label="Consultation Preference"
+                      value={visitType}
+                      onChange={setVisitType}
+                      options={[
+                        { value: 'In-Clinic Visit', label: 'In-Clinic Visit', Icon: CalendarIcon },
+                        {
+                          value: 'Online Consultation',
+                          label: 'Online Consultation',
+                          Icon: VideoIcon,
+                        },
+                      ]}
+                    />
                   </div>
 
                   {/* Preferred Date */}
@@ -349,7 +336,7 @@ export default function BookAppointmentPage() {
                             onClick={() => setSelectedSlot(slot)}
                             className={`min-h-[44px] rounded-xl px-2 py-2.5 text-[13px] transition-colors ${
                               active
-                                ? 'bg-[#D9E4CC] font-bold text-[#194426] ring-1 ring-[#194426]/25'
+                                ? 'bg-[#123F26] font-bold text-white ring-1 ring-[#123F26]/25'
                                 : 'border border-[#E2E5DF] bg-white font-medium text-[#2F3A32] hover:bg-[#E4EBD9]/50'
                             }`}
                           >
@@ -382,10 +369,11 @@ export default function BookAppointmentPage() {
                   {/* Confirm CTA */}
                   <button
                     type="submit"
+                    data-magnetic
                     className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-[#194426] px-6 py-3.5 text-[15px] font-semibold text-white shadow-xs transition-colors hover:bg-[#12331C]"
                   >
                     <CalendarIcon className="h-4 w-4 text-white/90" />
-                    <span>Confirm Appointment</span>
+                    <span data-magnetic-label>Confirm Appointment</span>
                     <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </button>
                 </form>

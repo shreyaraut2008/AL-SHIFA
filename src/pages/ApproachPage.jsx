@@ -266,10 +266,11 @@ export default function ApproachPage() {
 
               <Link
                 to={booking.to}
+                data-magnetic
                 className="group inline-flex shrink-0 items-center gap-2.5 rounded-xl bg-[#E9D7B1] px-6 py-3.5 text-[15px] font-bold text-[#194426] shadow-xs transition-colors hover:bg-[#DFCA9A]"
               >
                 <CalendarIcon className="h-4 w-4 text-[#194426]" />
-                <span>{cta.buttonLabel}</span>
+                <span data-magnetic-label>{cta.buttonLabel}</span>
                 <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>

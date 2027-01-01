@@ -87,10 +87,13 @@ export default function Footer() {
           <div className="flex items-center lg:col-span-2 lg:justify-end lg:self-center">
             <Link
               to={booking.to}
+              data-magnetic
               className="group inline-flex items-center gap-2 rounded-xl bg-[#D9E4CC] px-5 py-3 text-[13.5px] font-bold text-[#194426] shadow-xs transition-colors hover:bg-[#c9dab7]"
             >
               <CalendarIcon className="h-4 w-4 text-[#194426]" />
-              <span className="whitespace-nowrap">{booking.navLabel}</span>
+              <span className="whitespace-nowrap" data-magnetic-label>
+                {booking.navLabel}
+              </span>
               <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
           </div>
